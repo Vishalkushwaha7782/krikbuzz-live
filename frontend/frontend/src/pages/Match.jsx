@@ -48,7 +48,7 @@ export default function Match() {
           : 0;
 
         socket = new WebSocket(
-          `ws://localhost:5000/ws?matchId=${id}&since=${lastSeq}`,
+          `${import.meta.env.VITE_WS_URL || "ws://localhost:5000"}/ws?matchId=${id}&since=${lastSeq}`,
         );
 
         socket.onmessage = async (event) => {

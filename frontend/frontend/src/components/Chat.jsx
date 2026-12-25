@@ -30,7 +30,7 @@ export default function Chat() {
         setMessages(data.messages || []);
 
         socket = new WebSocket(
-          `ws://localhost:5000/ws?matchId=${id}&since=999999999`,
+          `${import.meta.env.VITE_WS_URL || "ws://localhost:5000"}/ws?matchId=${id}&since=999999999`,
         );
 
         socket.onmessage = (event) => {
